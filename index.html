@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar System Animation</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:black;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-top:20px;
+    color:#6fd3ff;
+}
+
+p{
+    color:#aaa;
+    margin-bottom:20px;
+}
+
+.space{
+    position:relative;
+    width:100vw;
+    height:80vh;
+    overflow:hidden;
+}
+
+/* Stars */
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.2;}
+    to{opacity:1;}
+}
+
+/* Sun */
+
+.sun{
+    position:absolute;
+    width:80px;
+    height:80px;
+    background:yellow;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 40px yellow;
+}
+
+/* Orbit */
+
+.orbit{
+    position:absolute;
+    top:50%;
+    left:50%;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:50%;
+    animation:rotate linear infinite;
+}
+
+@keyframes rotate{
+    from{
+        transform:translate(-50%,-50%) rotate(0deg);
+    }
+    to{
+        transform:translate(-50%,-50%) rotate(360deg);
+    }
+}
+
+.planet{
+    position:absolute;
+    border-radius:50%;
+}
+
+/* Mercury */
+
+.mercury-orbit{
+    width:120px;
+    height:120px;
+    animation-duration:4s;
+}
+
+.mercury{
+    width:10px;
+    height:10px;
+    background:gray;
+    top:55px;
+    left:-5px;
+}
+
+/* Venus */
+
+.venus-orbit{
+    width:170px;
+    height:170px;
+    animation-duration:6s;
+}
+
+.venus{
+    width:14px;
+    height:14px;
+    background:orange;
+    top:78px;
+    left:-7px;
+}
+
+/* Earth */
+
+.earth-orbit{
+    width:230px;
+    height:230px;
+    animation-duration:8s;
+}
+
+.earth{
+    width:16px;
+    height:16px;
+    background:dodgerblue;
+    top:107px;
+    left:-8px;
+}
+
+
+
+/* Mars */
+
+.mars-orbit{
+    width:290px;
+    height:290px;
+    animation-duration:10s;
+}
+
+.mars{
+    width:14px;
+    height:14px;
+    background:red;
+    top:138px;
+    left:-7px;
+}
+
+/* Jupiter */
+
+.jupiter-orbit{
+    width:360px;
+    height:360px;
+    animation-duration:14s;
+}
+
+.jupiter{
+    width:28px;
+    height:28px;
+    background:#d8a25d;
+    top:166px;
+    left:-14px;
+}
+
+/* Saturn */
+
+.saturn-orbit{
+    width:440px;
+    height:440px;
+    animation-duration:18s;
+}
+
+/* .saturn{
+    width:24px;
+    height:24px;
+    background:#e5d18c;
+    top:208px;
+    left:-12px; }*/
+
+.saturn{
+    width:24px;
+    height:24px;
+    background:#d8c28d;
+    border-radius:50%;
+    position:absolute;
+    top:208px;
+    left:-12px;
+}
+
+.saturn::after{
+    content:"";
+    position:absolute;
+    width:38px;
+    height:10px;
+    border:2px solid #d8c28d;
+    border-radius:50%;
+    top:5px;
+    left:-9px;
+    transform:rotate(20deg);
+}
+
+
+/* Uranus */
+
+.uranus-orbit{
+    width:520px;
+    height:520px;
+    animation-duration:22s;
+}
+
+.uranus{
+    width:20px;
+    height:20px;
+    background:cyan;
+    top:250px;
+    left:-10px;
+}
+
+/* Neptune */
+
+.neptune-orbit{
+    width:600px;
+    height:600px;
+    animation-duration:26s;
+}
+
+.neptune{
+    width:20px;
+    height:20px;
+    background:blue;
+    top:290px;
+    left:-10px;
+}
+
+/* Buttons */
+
+.controls{
+    margin-top:10px;
+}
+
+button{
+    padding:10px 18px;
+    margin:8px;
+    border:none;
+    border-radius:8px;
+    background:#356dff;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+}
+
+button:hover{
+    background:#1848cc;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>Solar System Animation</h1>
+<p>Exploring CSS Animations & Transformations</p>
+
+<div class="space">
+
+<div class="sun"></div>
+
+<div class="orbit mercury-orbit">
+<div class="planet mercury"></div>
+</div>
+
+<div class="orbit venus-orbit">
+<div class="planet venus"></div>
+</div>
+
+<div class="orbit earth-orbit">
+    <div class="planet earth">
+        <div class="moon-orbit">
+            <div class="moon"></div>
+        </div>
+    </div>
+</div>
+
+
+<div class="orbit mars-orbit">
+<div class="planet mars"></div>
+</div>
+
+<div class="orbit jupiter-orbit">
+<div class="planet jupiter"></div>
+</div>
+
+<div class="orbit saturn-orbit">
+<div class="planet saturn"></div>
+</div>
+
+<div class="orbit uranus-orbit">
+<div class="planet uranus"></div>
+</div>
+
+<div class="orbit neptune-orbit">
+<div class="planet neptune"></div>
+</div>
+
+</div>
+
+<div class="controls">
+<button onclick="speedUp()">Speed Up Orbit</button>
+<button onclick="slowDown()">Slow Down Orbit</button>
+<button onclick="resetAnimation()">Reset Animation</button>
+<button onclick="toggleAnimation()">Pause</button>
+</div>
+
+<script>
+
+let speed=1;
+let paused=false;
+
+const orbits=document.querySelectorAll(".orbit");
+
+function updateSpeed(){
+
+    orbits.forEach(o=>{
+
+        let base=parseFloat(getComputedStyle(o).animationDuration);
+
+        o.style.animationDuration=(base/speed)+"s";
+
+    });
+
+}
+
+function speedUp(){
+
+    speed+=0.2;
+    updateSpeed();
+
+}
+
+function slowDown(){
+
+    if(speed>0.4){
+
+        speed-=0.2;
+        updateSpeed();
+
+    }
+
+}
+
+function resetAnimation(){
+
+    location.reload();
+
+}
+
+function toggleAnimation(){
+
+    paused=!paused;
+
+    orbits.forEach(o=>{
+
+        o.style.animationPlayState=paused?"paused":"running";
+
+    });
+
+    event.target.innerHTML=paused?"Resume":"Pause";
+
+}
+
+/* Create stars */
+
+const space=document.querySelector(".space");
+
+for(let i=0;i<250;i++){
+
+    let star=document.createElement("div");
+
+    star.className="star";
+
+    star.style.left=Math.random()*100+"vw";
+
+    star.style.top=Math.random()*80+"vh";
+
+    star.style.animationDuration=(Math.random()*2+1)+"s";
+
+    space.appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>
